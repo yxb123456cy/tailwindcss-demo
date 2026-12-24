@@ -1,86 +1,88 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import WallpaperCard from './components/WallpaperCard.vue'
-import WallpaperLightbox from './components/WallpaperLightbox.vue'
-import { categories, wallpapers } from './data/wallpapers'
+import { computed, ref, watch } from "vue";
+import WallpaperCard from "./components/WallpaperCard.vue";
+import WallpaperLightbox from "./components/WallpaperLightbox.vue";
+import { categories, wallpapers } from "./data/wallpapers";
 
-const FAVORITES_KEY = 'wallpaper-demo:favorites'
+const FAVORITES_KEY = "wallpaper-demo:favorites";
 
 function loadFavorites(): string[] {
   try {
-    const raw = localStorage.getItem(FAVORITES_KEY)
-    return raw ? (JSON.parse(raw) as string[]) : []
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    return raw ? (JSON.parse(raw) as string[]) : [];
   } catch {
-    return []
+    return [];
   }
 }
 
-const activeCategory = ref<string>('全部')
-const onlyFavorites = ref(false)
-const query = ref('')
-const favorites = ref<string[]>(loadFavorites())
-const previewId = ref<string | null>(null)
+const activeCategory = ref<string>("全部");
+const onlyFavorites = ref(false);
+const query = ref("");
+const favorites = ref<string[]>(loadFavorites());
+const previewId = ref<string | null>(null);
 
 watch(
   favorites,
   (value) => {
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(value))
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(value));
   },
   { deep: true },
-)
+);
 
 const filtered = computed(() => {
-  const keyword = query.value.trim().toLowerCase()
+  const keyword = query.value.trim().toLowerCase();
   return wallpapers.filter((w) => {
-    if (activeCategory.value !== '全部' && w.category !== activeCategory.value) return false
-    if (onlyFavorites.value && !favorites.value.includes(w.id)) return false
+    if (activeCategory.value !== "全部" && w.category !== activeCategory.value)
+      return false;
+    if (onlyFavorites.value && !favorites.value.includes(w.id)) return false;
     if (keyword) {
-      const haystack = `${w.title} ${w.subtitle} ${w.category} ${w.tags.join(' ')}`.toLowerCase()
-      if (!haystack.includes(keyword)) return false
+      const haystack =
+        `${w.title} ${w.subtitle} ${w.category} ${w.tags.join(" ")}`.toLowerCase();
+      if (!haystack.includes(keyword)) return false;
     }
-    return true
-  })
-})
+    return true;
+  });
+});
 
 const previewIndex = computed(() => {
-  if (!previewId.value) return -1
-  return filtered.value.findIndex((w) => w.id === previewId.value)
-})
+  if (!previewId.value) return -1;
+  return filtered.value.findIndex((w) => w.id === previewId.value);
+});
 
 const previewWallpaper = computed(() =>
   previewIndex.value >= 0 ? filtered.value[previewIndex.value] : undefined,
-)
+);
 
 function countOf(category: string) {
-  return category === '全部'
+  return category === "全部"
     ? wallpapers.length
-    : wallpapers.filter((w) => w.category === category).length
+    : wallpapers.filter((w) => w.category === category).length;
 }
 
 function selectCategory(category: string) {
-  activeCategory.value = category
-  onlyFavorites.value = false
+  activeCategory.value = category;
+  onlyFavorites.value = false;
 }
 
 function toggleFavorite(id: string) {
-  const idx = favorites.value.indexOf(id)
-  if (idx >= 0) favorites.value.splice(idx, 1)
-  else favorites.value.push(id)
+  const idx = favorites.value.indexOf(id);
+  if (idx >= 0) favorites.value.splice(idx, 1);
+  else favorites.value.push(id);
 }
 
 function openPreview(id: string) {
-  previewId.value = id
+  previewId.value = id;
 }
 
 function closePreview() {
-  previewId.value = null
+  previewId.value = null;
 }
 
 function stepPreview(delta: number) {
-  const list = filtered.value
-  if (!list.length || previewIndex.value < 0) return
-  const next = (previewIndex.value + delta + list.length) % list.length
-  previewId.value = list[next].id
+  const list = filtered.value;
+  if (!list.length || previewIndex.value < 0) return;
+  const next = (previewIndex.value + delta + list.length) % list.length;
+  previewId.value = list[next].id;
 }
 </script>
 
@@ -93,16 +95,21 @@ function stepPreview(delta: number) {
       >
         <a href="#" class="flex items-center gap-2.5 px-2">
           <span
-            class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-500 text-lg font-bold text-white"
+            class="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-sky-500 text-lg font-bold text-white"
           >
             壁
           </span>
           <span class="text-lg font-semibold tracking-wide">壁纸馆</span>
-          <span class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[10px] text-neutral-500">PC</span>
+          <span
+            class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[10px] text-neutral-500"
+            >PC</span
+          >
         </a>
 
         <nav class="mt-8 flex-1 space-y-1">
-          <p class="px-2 pb-2 text-xs font-medium tracking-wider text-neutral-400 uppercase">
+          <p
+            class="px-2 pb-2 text-xs font-medium tracking-wider text-neutral-400 uppercase"
+          >
             分类
           </p>
           <button
@@ -118,7 +125,9 @@ function stepPreview(delta: number) {
             @click="selectCategory(category)"
           >
             <span>{{ category }}</span>
-            <span class="text-xs text-neutral-500">{{ countOf(category) }}</span>
+            <span class="text-xs text-neutral-500">{{
+              countOf(category)
+            }}</span>
           </button>
         </nav>
 
@@ -164,8 +173,12 @@ function stepPreview(delta: number) {
             />
           </div>
 
-          <div class="hidden items-center gap-2 text-sm text-neutral-500 sm:flex">
-            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700">
+          <div
+            class="hidden items-center gap-2 text-sm text-neutral-500 sm:flex"
+          >
+            <span
+              class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700"
+            >
               共 {{ wallpapers.length }} 张
             </span>
           </div>
@@ -175,7 +188,13 @@ function stepPreview(delta: number) {
           <div class="mb-7 flex items-end justify-between gap-4">
             <div>
               <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
-                {{ onlyFavorites ? '我的收藏' : activeCategory === '全部' ? '发现好壁纸' : activeCategory }}
+                {{
+                  onlyFavorites
+                    ? "我的收藏"
+                    : activeCategory === "全部"
+                      ? "发现好壁纸"
+                      : activeCategory
+                }}
               </h1>
               <p class="mt-1.5 text-sm text-neutral-500">
                 精选 {{ filtered.length }} 张高清壁纸，点击卡片查看大图
@@ -219,15 +238,17 @@ function stepPreview(delta: number) {
           >
             <p class="text-4xl">🖼️</p>
             <p class="mt-4 text-neutral-700">没有找到匹配的壁纸</p>
-            <p class="mt-1 text-sm text-neutral-400">试试换个关键词，或清空筛选条件</p>
+            <p class="mt-1 text-sm text-neutral-400">
+              试试换个关键词，或清空筛选条件
+            </p>
             <button
               type="button"
               class="mt-5 rounded-full bg-neutral-900 px-4 py-2 text-sm text-white transition hover:bg-neutral-700"
               @click="
                 () => {
-                  query = ''
-                  activeCategory = '全部'
-                  onlyFavorites = false
+                  query = '';
+                  activeCategory = '全部';
+                  onlyFavorites = false;
                 }
               "
             >

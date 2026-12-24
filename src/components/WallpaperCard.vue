@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { Wallpaper } from '../data/wallpapers'
+import type { Wallpaper } from "../data/wallpapers";
 
 defineProps<{
-  wallpaper: Wallpaper
-  favorite: boolean
-}>()
+  wallpaper: Wallpaper;
+  favorite: boolean;
+}>();
 
 const emit = defineEmits<{
-  open: []
-  toggleFavorite: []
-}>()
+  open: [];
+  toggleFavorite: [];
+}>();
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const emit = defineEmits<{
     class="group relative cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/15 hover:ring-neutral-300"
     @click="emit('open')"
   >
-    <div class="aspect-[16/10] overflow-hidden">
+    <div class="aspect-16/10 overflow-hidden">
       <img
         :src="wallpaper.src"
         :alt="wallpaper.title"
@@ -28,10 +28,12 @@ const emit = defineEmits<{
 
     <!-- 底部渐变信息层 -->
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-80 transition group-hover:opacity-100"
+      class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent opacity-80 transition group-hover:opacity-100"
     />
 
-    <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+    <div
+      class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4"
+    >
       <div class="min-w-0">
         <span
           class="inline-block rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur"
@@ -43,7 +45,9 @@ const emit = defineEmits<{
         </h3>
       </div>
 
-      <div class="flex shrink-0 gap-2 opacity-0 transition duration-300 group-hover:opacity-100">
+      <div
+        class="flex shrink-0 gap-2 opacity-0 transition duration-300 group-hover:opacity-100"
+      >
         <button
           type="button"
           :aria-label="favorite ? '取消收藏' : '收藏'"
@@ -53,7 +57,11 @@ const emit = defineEmits<{
           <svg
             viewBox="0 0 24 24"
             class="size-4.5"
-            :class="favorite ? 'fill-rose-500 stroke-rose-500' : 'fill-none stroke-white'"
+            :class="
+              favorite
+                ? 'fill-rose-500 stroke-rose-500'
+                : 'fill-none stroke-white'
+            "
             stroke-width="2"
           >
             <path
@@ -68,7 +76,11 @@ const emit = defineEmits<{
           class="flex size-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition hover:bg-black/70"
           @click.stop
         >
-          <svg viewBox="0 0 24 24" class="size-4.5 fill-none stroke-current" stroke-width="2">
+          <svg
+            viewBox="0 0 24 24"
+            class="size-4.5 fill-none stroke-current"
+            stroke-width="2"
+          >
             <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
           </svg>
         </a>
