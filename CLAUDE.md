@@ -22,10 +22,12 @@ There is no lint or test setup; the only static check is `vue-tsc` via `pnpm bui
 ## Architecture
 
 - `src/main.ts` — entry point: imports global `src/style.css` and mounts `App.vue` on `#app` in `index.html`.
-- `src/App.vue` — root SFC; currently renders only `src/components/HelloWorld.vue`.
-- `src/components/HelloWorld.vue` — demo component (counter state, logos imported from `src/assets/`).
-- `src/style.css` — all styling; after the Tailwind import, uses native CSS nesting and CSS custom properties on `:root`, with `prefers-color-scheme: dark` overrides.
-- `public/` — static assets referenced by absolute path (`/favicon.svg`, `/icons.svg` used via SVG `<use>` sprites).
+- `src/App.vue` — wallpaper gallery page (PC demo): sidebar category filter, search, favorites persisted in `localStorage` (`wallpaper-demo:favorites`), responsive card grid, lightbox state.
+- `src/data/wallpapers.ts` — single source of truth for the 10 wallpapers (static `import` of JPGs from `src/assets/images/`, Chinese filenames) plus `categories` and the `Wallpaper` type.
+- `src/components/WallpaperCard.vue` — grid card with hover overlay, favorite and download buttons.
+- `src/components/WallpaperLightbox.vue` — preview modal; handles Esc / ← / → keyboard shortcuts and body scroll lock.
+- `src/style.css` — `@import "tailwindcss";` plus global base/scrollbar tweaks. Tailwind v4 utilities are used directly in templates.
+- `public/` — static assets referenced by absolute path (`/favicon.svg`).
 
 ## Conventions & tooling
 
