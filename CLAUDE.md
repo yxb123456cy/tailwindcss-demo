@@ -4,7 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Vue 3 + TypeScript + Vite starter scaffold (despite the `tailwindcss-demo` name, Tailwind CSS is **not** installed yet — styling is currently hand-written CSS in `src/style.css`).
+Vue 3 + TypeScript + Vite + Tailwind CSS v4 starter scaffold.
+
+- Tailwind v4 is wired via the `@tailwindcss/vite` plugin (no `tailwind.config.*`, no PostCSS config). Entry is `@import "tailwindcss";` at the top of `src/style.css`.
+- Prettier is configured (`.prettierrc`: double quotes, semicolons, `prettier-plugin-tailwindcss` for class sorting) but there is no `format` script — run `pnpm exec prettier --write .`.
 
 ## Commands
 
@@ -21,7 +24,7 @@ There is no lint or test setup; the only static check is `vue-tsc` via `pnpm bui
 - `src/main.ts` — entry point: imports global `src/style.css` and mounts `App.vue` on `#app` in `index.html`.
 - `src/App.vue` — root SFC; currently renders only `src/components/HelloWorld.vue`.
 - `src/components/HelloWorld.vue` — demo component (counter state, logos imported from `src/assets/`).
-- `src/style.css` — all styling; uses native CSS nesting and CSS custom properties on `:root`, with `prefers-color-scheme: dark` overrides. No CSS framework / PostCSS config.
+- `src/style.css` — all styling; after the Tailwind import, uses native CSS nesting and CSS custom properties on `:root`, with `prefers-color-scheme: dark` overrides.
 - `public/` — static assets referenced by absolute path (`/favicon.svg`, `/icons.svg` used via SVG `<use>` sprites).
 
 ## Conventions & tooling
