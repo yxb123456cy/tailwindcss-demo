@@ -85,11 +85,11 @@ function stepPreview(delta: number) {
 </script>
 
 <template>
-  <div class="min-h-screen bg-neutral-950 text-neutral-100">
+  <div class="min-h-screen bg-neutral-50 text-neutral-900">
     <div class="mx-auto flex max-w-[1600px]">
       <!-- 左侧栏 -->
       <aside
-        class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/8 bg-neutral-950/95 px-4 py-6 lg:flex"
+        class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-neutral-200 bg-white/90 px-4 py-6 lg:flex"
       >
         <a href="#" class="flex items-center gap-2.5 px-2">
           <span
@@ -98,11 +98,11 @@ function stepPreview(delta: number) {
             壁
           </span>
           <span class="text-lg font-semibold tracking-wide">壁纸馆</span>
-          <span class="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] text-neutral-400">PC</span>
+          <span class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[10px] text-neutral-500">PC</span>
         </a>
 
         <nav class="mt-8 flex-1 space-y-1">
-          <p class="px-2 pb-2 text-xs font-medium tracking-wider text-neutral-500 uppercase">
+          <p class="px-2 pb-2 text-xs font-medium tracking-wider text-neutral-400 uppercase">
             分类
           </p>
           <button
@@ -112,8 +112,8 @@ function stepPreview(delta: number) {
             class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition"
             :class="
               activeCategory === category && !onlyFavorites
-                ? 'bg-gradient-to-r from-violet-500/25 to-sky-500/15 font-medium text-white ring-1 ring-violet-400/30'
-                : 'text-neutral-400 hover:bg-white/5 hover:text-white'
+                ? 'bg-violet-50 font-medium text-violet-700 ring-1 ring-violet-200'
+                : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
             "
             @click="selectCategory(category)"
           >
@@ -122,21 +122,21 @@ function stepPreview(delta: number) {
           </button>
         </nav>
 
-        <div class="border-t border-white/8 pt-4">
+        <div class="border-t border-neutral-200 pt-4">
           <button
             type="button"
             class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition"
             :class="
               onlyFavorites
-                ? 'bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/30'
-                : 'text-neutral-400 hover:bg-white/5 hover:text-white'
+                ? 'bg-rose-50 text-rose-600 ring-1 ring-rose-200'
+                : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
             "
             @click="onlyFavorites = !onlyFavorites"
           >
             <span>♥ 我的收藏</span>
             <span class="text-xs text-neutral-500">{{ favorites.length }}</span>
           </button>
-          <p class="mt-4 px-3 text-xs leading-relaxed text-neutral-600">
+          <p class="mt-4 px-3 text-xs leading-relaxed text-neutral-400">
             本地壁纸 Demo · 数据保存在浏览器
           </p>
         </div>
@@ -145,12 +145,12 @@ function stepPreview(delta: number) {
       <!-- 主内容 -->
       <main class="min-w-0 flex-1">
         <header
-          class="sticky top-0 z-20 flex items-center gap-4 border-b border-white/8 bg-neutral-950/80 px-6 py-4 backdrop-blur-xl"
+          class="sticky top-0 z-20 flex items-center gap-4 border-b border-neutral-200 bg-white/80 px-6 py-4 backdrop-blur-xl"
         >
           <div class="relative flex-1">
             <svg
               viewBox="0 0 24 24"
-              class="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 fill-none stroke-neutral-500"
+              class="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 fill-none stroke-neutral-400"
               stroke-width="2"
             >
               <circle cx="11" cy="11" r="7" />
@@ -160,12 +160,12 @@ function stepPreview(delta: number) {
               v-model="query"
               type="search"
               placeholder="搜索壁纸标题、标签，如：海边、二次元…"
-              class="w-full rounded-full border border-white/10 bg-white/5 py-2.5 pr-4 pl-11 text-sm text-white placeholder:text-neutral-500 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-500/20 focus:outline-none"
+              class="w-full rounded-full border border-neutral-200 bg-white py-2.5 pr-4 pl-11 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-500/20 focus:outline-none"
             />
           </div>
 
-          <div class="hidden items-center gap-2 text-sm text-neutral-400 sm:flex">
-            <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-300">
+          <div class="hidden items-center gap-2 text-sm text-neutral-500 sm:flex">
+            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700">
               共 {{ wallpapers.length }} 张
             </span>
           </div>
@@ -177,7 +177,7 @@ function stepPreview(delta: number) {
               <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
                 {{ onlyFavorites ? '我的收藏' : activeCategory === '全部' ? '发现好壁纸' : activeCategory }}
               </h1>
-              <p class="mt-1.5 text-sm text-neutral-400">
+              <p class="mt-1.5 text-sm text-neutral-500">
                 精选 {{ filtered.length }} 张高清壁纸，点击卡片查看大图
               </p>
             </div>
@@ -189,8 +189,8 @@ function stepPreview(delta: number) {
                 class="rounded-full px-3 py-1.5 text-xs transition"
                 :class="
                   activeCategory === category && !onlyFavorites
-                    ? 'bg-violet-500 text-white'
-                    : 'bg-white/5 text-neutral-400 hover:bg-white/10'
+                    ? 'bg-violet-600 text-white'
+                    : 'bg-neutral-200/70 text-neutral-600 hover:bg-neutral-200'
                 "
                 @click="selectCategory(category)"
               >
@@ -215,14 +215,14 @@ function stepPreview(delta: number) {
 
           <div
             v-else
-            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 py-24 text-center"
+            class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 py-24 text-center"
           >
             <p class="text-4xl">🖼️</p>
-            <p class="mt-4 text-neutral-300">没有找到匹配的壁纸</p>
-            <p class="mt-1 text-sm text-neutral-500">试试换个关键词，或清空筛选条件</p>
+            <p class="mt-4 text-neutral-700">没有找到匹配的壁纸</p>
+            <p class="mt-1 text-sm text-neutral-400">试试换个关键词，或清空筛选条件</p>
             <button
               type="button"
-              class="mt-5 rounded-full bg-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/15"
+              class="mt-5 rounded-full bg-neutral-900 px-4 py-2 text-sm text-white transition hover:bg-neutral-700"
               @click="
                 () => {
                   query = ''

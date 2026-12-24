@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <article
-    class="group relative cursor-pointer overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 hover:ring-white/25"
+    class="group relative cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/15 hover:ring-neutral-300"
     @click="emit('open')"
   >
     <div class="aspect-[16/10] overflow-hidden">
